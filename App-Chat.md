@@ -130,4 +130,4 @@ GIF 表情发出后在对方手机上是动的：拆成帧、拼成一张雪碧�
 
 ---
 
-[首页](Home) ｜ [使用手册](Manual) ｜ 上一页：[🎵 音乐](App-Music) ｜ 下一页：[📝 小工具](App-Tools)
+[首页](Home) ｜ [使用手册](Manual) ｜ 上一页：[🕐 时钟与天气](App-Clock-Weather) ｜ 下一页：[📝 小工具](App-Tools)

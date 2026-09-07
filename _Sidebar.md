@@ -9,6 +9,7 @@
 *App*
 - [📷 拍照与相册](App-Photos)
 - [🎵 音乐](App-Music)
+- [🕐 时钟与天气](App-Clock-Weather)
 - [💬 美西螈](App-Chat)
 - [📝 小工具](App-Tools)
 - [🌐 浏览器](App-Browser)
