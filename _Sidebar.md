@@ -23,6 +23,9 @@
 - [换肤（资源包）](Skinning)
 - [服主须知](Server-Admin)
 
+**附属**
+- [附属一览](Addons)
+
 **附属开发**
 - [总览](Addon-API)
 - [三分钟做一个 App](Addon-Quickstart)

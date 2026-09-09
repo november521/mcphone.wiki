@@ -71,14 +71,18 @@ com.november.mcphone.api.cost.IAppPriceProvider
 
 它用到了 `IPhoneApp` + `IPhonePage` + `PhoneCanvas` + `PhoneStyle`，纯客户端，独立仓库，可以整个抄结构。
 
+已知的第三方附属都收在[附属一览](Addons)，收录规则也在那一页。
+
 ## 示例代码由编译器守着
 
-本文档的全部示例代码另存一份于 [`docs/AddonApiExamples.java`](https://github.com/november521/mcphone/blob/main/docs/AddonApiExamples.java)，可直接取用。
+本文档的全部示例代码另存一份于
+[`layers/loader/neoforge/docs/AddonApiExamples.java`](https://github.com/november521/mcphone/blob/main/layers/loader/neoforge/docs/AddonApiExamples.java)，
+可直接取用。它放在 NeoForge 加载器层，因其 `import` 的 `Tags` 为 NeoForge 专有。
 该文件**只要求编译通过**，不要求运行：
 
 ```bash
 CP="build/classes/java/main:build/moddev/artifacts/neoforge-<版本>-merged.jar:$(tr '\n' ':' < build/moddev/serverLegacyClasspath.txt)"
-javac -cp "$CP" -d /tmp/doccheck docs/AddonApiExamples.java
+javac -cp "$CP" -d /tmp/doccheck layers/loader/neoforge/docs/AddonApiExamples.java
 ```
 
 api 包中的方法名、参数顺序或返回类型一经改动，该文件立即编译失败，据此可知文档需同步更新。这一约束不依赖人工记忆。
