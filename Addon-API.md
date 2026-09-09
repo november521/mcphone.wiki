@@ -15,7 +15,7 @@ App 系统通过 SPI 开放，你的模组不需要被 MCphone 感知也能往�
 
 > **只有 `com.november.mcphone.api` 这一个包对外。** 其余（`core`、`feature`、`compat`、`util`）都是内部实现，
 > 随时会改名会消失，别引用。这条规矩写在
-> [`MCphoneApi`](https://github.com/november521/mcphone/blob/main/src/main/java/com/november/mcphone/api/MCphoneApi.java) 的第五条里。
+> [`MCphoneApi`](https://github.com/november521/mcphone/blob/main/shared/src/main/java/com/november/mcphone/api/MCphoneApi.java) 的第五条里。
 > 唯一的例外是[浏览器后端](Addon-Browser-Backend)，那一页专门交代它为什么还在 `feature` 下。
 
 ## 本文档分几页

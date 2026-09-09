@@ -6,10 +6,9 @@
 
 **Minecraft 1.21.1** · **NeoForge 21.1.200+** · 客户端与服务端都需安装
 
-> **分支说明**：这个仓库按 Minecraft 版本 / 加载器分分支。
-> 你现在看的 `main` 是**当前主力版本**：Minecraft 1.21.1 + NeoForge。
-> Minecraft 1.20.1 + Forge 在 [`1.20.1-forge`](https://github.com/november521/mcphone/tree/1.20.1-forge) 分支上，
-> 功能已完整移植、可以下载，但还比这一支年轻得多。
+> **版本说明**：这个仓库不按版本分分支 —— 一次发版所有支持的 Minecraft 版本 / 加载器
+> 各出一个 jar，挂在同一个 Release 上，按文件名挑自己那一个即可。
+> 下面的截图与操作说明以 **Minecraft 1.21.1 + NeoForge** 为准，别的目标功能相同。
 
 ## 入门
 

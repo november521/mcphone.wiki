@@ -62,10 +62,13 @@
 
 ---
 
-## 版本分支
+## 支持的版本
 
-本 wiki 对应 **`main` 分支 ＝ Minecraft 1.21.1 + NeoForge**。
+这个仓库**不按版本分分支**：所有目标都在 `main` 上，一次发版所有目标各出一个 jar，
+挂在同一个 Release 上 —— 从 Release 页面按文件名挑自己那一个即可。
 
-Minecraft 1.20.1 + Forge 在 [`1.20.1-forge`](https://github.com/november521/mcphone/tree/1.20.1-forge) 分支上，功能已完整移植，但那一支的文档自成一套，以该分支的说明为准。
+本 wiki 的界面截图与操作说明以 **Minecraft 1.21.1 + NeoForge** 为准；别的目标功能相同，
+只是加载器不同。支持哪些目标见
+[`versions/targets.json`](https://github.com/november521/mcphone/blob/main/versions/targets.json)。
 
 [从源码构建](Development) ｜ [MIT 许可](https://github.com/november521/mcphone/blob/main/LICENSE)

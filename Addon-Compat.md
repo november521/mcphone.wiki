@@ -6,7 +6,7 @@
 
 ## 五条兼容承诺
 
-契约写在 [`MCphoneApi`](https://github.com/november521/mcphone/blob/main/src/main/java/com/november/mcphone/api/MCphoneApi.java) 的类注释里。改 API 之前守住这五条：
+契约写在 [`MCphoneApi`](https://github.com/november521/mcphone/blob/main/shared/src/main/java/com/november/mcphone/api/MCphoneApi.java) 的类注释里。改 API 之前守住这五条：
 
 | # | 承诺 | 含义 |
 |---|---|---|
