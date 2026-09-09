@@ -37,15 +37,32 @@
 
 ```
 shared/               与 Minecraft 版本、加载器都无关的代码与资源
+versions/<层名>/      挂了该层的目标共用（与加载器无关、但只在某些版本成立的代码）
+versions/layers.json  有哪些共享层，一处声明
 platforms/<目标名>/   各目标自己的工程（含它自己的 gradle wrapper）
 gradle/               各平台共用的构建校验
 versions/targets.json 支持哪些目标，一处声明
 docs/                 带 main() 的断言测试与发版说明
 ```
 
-代码**分块共用**：可共用的部分置于 `shared/`，目标专有的部分置于 `platforms/<目标名>/`。
-各平台的 `build.gradle` 以 `sourceSets.main.java.srcDir '../../shared/src/main/java'`
-接入共享源码集。
+代码**分块共用**，共三层：
+
+| 目录 | 谁用 | 允许什么 |
+|---|---|---|
+| `shared/` | 全部目标 | 与 Minecraft 版本、加载器都无关的代码 |
+| `versions/<层名>/` | 挂了该层的目标 | 与加载器无关、但只在某些 Minecraft 版本上成立的代码 |
+| `platforms/<目标名>/` | 单个目标 | 目标专有的一切 |
+
+中间那层的存在理由：手写编解码与各类网络包只受 Minecraft 版本约束，与加载器无关。
+若无此层，同一 Minecraft 版本的三个加载器目标将各持一份副本，而无任何机制要求三份
+一致 —— 即按分支划分的同一问题缩小到目录之间，且失去「构建中直接暴露」这一性质。
+
+层名为「该套 API **自哪个 Minecraft 版本起**存在」，而非某一具体版本：1.21.1 与后续
+更高版本同挂 `1.20.5+`，因其内容相同。
+
+**层由配置文件声明**，构建脚本不写死：`versions/layers.json` 定义有哪些层，
+`versions/targets.json` 中每个目标的 `layers` 字段声明它挂哪几层。新增目标或新增层
+只改 JSON，`build.gradle` 无须改动。
 
 ### 什么该进 `shared/`
 
@@ -100,7 +117,7 @@ cd platforms/1.21.1-neoforge
 各目标的 Gradle 与 Java 版本**允许不同**，由 `targets.json` 的 `gradle` 与 `java`
 字段记录。各目标独立构建，CI 逐个执行，无须合并为单一构建。
 
-`./gradlew build` 附带执行六项校验，定义于 `gradle/mcphone-checks.gradle`，各平台共用一份：
+`./gradlew build` 附带执行七项校验，定义于 `gradle/mcphone-checks.gradle`，各平台共用一份：
 
 | 校验 | 内容 |
 |---|---|
@@ -108,6 +125,7 @@ cd platforms/1.21.1-neoforge
 | `verifyDistIsolation` | 服务端类未引用客户端类型 |
 | `verifyJava17Compatible` | 以 `--release 17` 重新编译一遍：1.20.1 目标运行于 Java 17 |
 | `verifySharedIsTargetNeutral` | `shared/` 中无仅在单一目标上成立的构造 |
+| `verifyLayer<层名>` | 该共享层中无绑定单一加载器的构造，且数据包目录名与该层的 `since` 相符（每挂一层注册一道） |
 | `verifySeamsDocCurrent` | 接缝清单与源码一致 |
 | `assertTests` | 执行 `docs/` 下全部带 `main()` 的断言测试 |
 
@@ -131,7 +149,7 @@ CI 计算新版本号、写入文件、以 `github-actions[bot]` 身份提交并
 1. 在 `platforms/` 下建立目录，放置该目标自身的 Gradle 工程与 wrapper；
 2. 在其 `build.gradle` 中接入 `shared/`，并 `apply from` 共用校验；
 3. 在 `versions/targets.json` 中新增一条，填写 `minecraft` / `loader` / `java` /
-   `gradle` / `project`，`buildable` 置 `false`，推断的字段列入 `unverified`；
+   `gradle` / `project` / `layers`，`buildable` 置 `false`，推断的字段列入 `unverified`；
 4. 构建成功后将 `buildable` 置 `true` 并清空 `unverified` —— 自此该目标计入每次发版。
 
 `buildable: false` 的目标可以先行声明而尚不能构建，不影响发版。
