@@ -49,9 +49,9 @@ BrowserBackends.set(new MyBackend());   // 须在 MCphone 装上默认后端之�
 | 传入 `null` | 返回 `false` 并告警 |
 | 无人接管 | `get()` 返回 `NONE`：`isAvailable()` 恒为 `false`，`create` 恒返回 `null` |
 
-`isMcefLoaded()` 回答的是"**装没装**"，不是"此刻能不能用"。
+`isMcefLoaded()` 回答的是「**装没装**」，不是「此刻能不能用」。
 
-> `installDefault()` 把"装没装"的判断与"真去 `new`"分在两个方法里。写在同一个方法内，`if` 尚未执行、方法本身就先抛 `NoClassDefFoundError`。自定义后端引用第三方类型时同理。
+> `installDefault()` 把「装没装」的判断与「真去 `new`」分在两个方法里。写在同一个方法内，`if` 尚未执行、方法本身就先抛 `NoClassDefFoundError`。自定义后端引用第三方类型时同理。
 
 ## `IBrowser`
 

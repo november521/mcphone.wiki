@@ -64,11 +64,13 @@
 
 ## 支持的版本
 
-这个仓库**不按版本分分支**：所有目标都在 `main` 上，一次发版所有目标各出一个 jar，
-挂在同一个 Release 上 —— 从 Release 页面按文件名挑自己那一个即可。
+当前发布的构建仅有 **Minecraft 1.21.1 · NeoForge** 一项，本 wiki 的截图与操作说明
+均以其为准。其余 Minecraft 版本与加载器（Forge、Fabric）尚无可供下载的构建。
 
-本 wiki 的界面截图与操作说明以 **Minecraft 1.21.1 + NeoForge** 为准；别的目标功能相同，
-只是加载器不同。支持哪些目标见
+仓库不按 Minecraft 版本或加载器分支，全部目标位于 `main`。发版时逐个目标构建，
+所有 jar 挂载于同一个 Release，文件名形如 `mcphone-<版本>-<目标>.jar`。
+
+计划支持的目标及各自状态见
 [`versions/targets.json`](https://github.com/november521/mcphone/blob/main/versions/targets.json)。
 
 [从源码构建](Development) ｜ [MIT 许可](https://github.com/november521/mcphone/blob/main/LICENSE)

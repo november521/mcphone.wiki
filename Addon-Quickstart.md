@@ -8,14 +8,14 @@
 
 ## 第一步：依赖
 
-MCphone 一次发版会为每个支持的 Minecraft 版本 / 加载器各出一个 jar，**挂在同一个
-Release 上**，文件名形如 `mcphone-<版本>-<目标>.jar`（例如
-`mcphone-1.10.1-1.21.1-neoforge.jar`）。挑与你自己的目标一致的那一个。
+发版时逐个目标构建，全部 jar 挂载于同一个 Release，文件名形如
+`mcphone-<版本>-<目标>.jar`。取与自身目标一致的一个 —— 当前仅
+`mcphone-<版本>-1.21.1-neoforge.jar` 一项可用。
 
-下面的写法以 NeoForge 为例，用 **ModDevGradle**（不是 ForgeGradle，没有 `fg.deobf`
-这类写法）。
+下文以 NeoForge 为例，构建插件为 **ModDevGradle**，而非 ForgeGradle：不存在
+`fg.deobf` 一类写法。
 
-目前**没有公开 maven**，最省事的办法是把 jar 放进项目的 `libs/`：
+**当前无公开 maven 仓库**，将 jar 置于项目的 `libs/` 下即可：
 
 ```gradle
 dependencies {

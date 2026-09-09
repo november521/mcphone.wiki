@@ -91,7 +91,7 @@ AppInfo info = AppInfo.of(app, sourceId);
 
 `of` 会依次读取该实例的 `getId` / `getDisplayName` / `getIconTexture` / `getVersion` / `getAuthor` / `getDescription`。
 
-> `of` **刻意不捕获第三方 App 抛出的异常**：调用方已在 SPI 的兜底范围内，在此再兜会吞掉"是哪一个 App 有问题"这一信息。
+> `of` **刻意不捕获第三方 App 抛出的异常**：调用方已在 SPI 的兜底范围内，在此再兜会吞掉「是哪一个 App 有问题」这一信息。
 
 ---
 

@@ -74,7 +74,7 @@ public final class CalculatorPage implements IPhonePage {
 
 坐标是屏幕绝对坐标，与 `PhoneCanvas.x()` 同一套。返回 `true` 表示已处理，不再向下传递。
 
-> ⚠ 页面内的空点击应返回 `true`。返回 `false` 会落到 MCphone 的默认处理，而默认处理中"点手机外面 ＝ 关机"。
+> ⚠ 页面内的空点击应返回 `true`。返回 `false` 会落到 MCphone 的默认处理，而默认处理中「点手机外面 ＝ 关机」。
 > 见[坑 · 空点击返回 false 会关机](Addon-Pitfalls#空点击返回-false-会关机)。
 
 ## `keyPressed` / `charTyped`
@@ -119,7 +119,7 @@ MCphone 自身的设备命名、聊天输入、笔记编辑三处均返回 `true
 
 每个回调均被兜住：本页抛出异常只会使该页被关闭并记录一条日志，不会拖垮手机界面，更不会崩溃游戏。
 
-> 这是兜底，不是设计。被兜掉的异常对玩家而言就是"点开这个 App 自己弹回去了"。
+> 这是兜底，不是设计。被兜掉的异常对玩家而言就是「点开这个 App 自己弹回去了」。
 
 ---
 

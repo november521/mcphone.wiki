@@ -35,7 +35,7 @@ App 系统通过 SPI 开放，你的模组不需要被 MCphone 感知也能往�
 
 ## 一张总表
 
-"起于"指**在现在这个包名下**从哪一版开始有——包名也是 API，挪过包的类按挪完那一版算。
+「起于」指**在现在这个包名下**从哪一版开始有——包名也是 API，挪过包的类按挪完那一版算。
 
 | 类型 | 干什么 | 怎么注册 | 哪一端 | 起于 | 详见 |
 |---|---|---|---|---|---|
@@ -71,17 +71,17 @@ com.november.mcphone.api.cost.IAppPriceProvider
 
 它用到了 `IPhoneApp` + `IPhonePage` + `PhoneCanvas` + `PhoneStyle`，纯客户端，独立仓库，可以整个抄结构。
 
-## 这份文档不会烂掉
+## 示例代码由编译器守着
 
-本文档所有示例代码都躺在 [`docs/AddonApiExamples.java`](https://github.com/november521/mcphone/blob/main/docs/AddonApiExamples.java) 里，
-照抄一份。**它只要求编得过**，跑不跑无所谓：
+本文档的全部示例代码另存一份于 [`docs/AddonApiExamples.java`](https://github.com/november521/mcphone/blob/main/docs/AddonApiExamples.java)，可直接取用。
+该文件**只要求编译通过**，不要求运行：
 
 ```bash
 CP="build/classes/java/main:build/moddev/artifacts/neoforge-<版本>-merged.jar:$(tr '\n' ':' < build/moddev/serverLegacyClasspath.txt)"
 javac -cp "$CP" -d /tmp/doccheck docs/AddonApiExamples.java
 ```
 
-谁改了 API 的签名，这个文件当场编不过——那就是"该回来改文档了"的信号。文档里的方法名、参数顺序、返回类型全靠它守着，不靠人记得。
+api 包中的方法名、参数顺序或返回类型一经改动，该文件立即编译失败，据此可知文档需同步更新。这一约束不依赖人工记忆。
 
 ---
 

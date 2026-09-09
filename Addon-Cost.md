@@ -52,7 +52,7 @@ public interface ICost {
 | `ICost.emc(long amount)` | 要多少 EMC，见下 |
 | `ICost.matching(Predicate<ItemStack> filter, int count, Component description)` | 自定规则的物品消耗 |
 
-`matching` 用于物品种类之外还要看别的条件的情形，例如"空白的书与笔"——它与写过字的是同一种物品，区别在数据组件上。
+`matching` 用于物品种类之外还要看别的条件的情形，例如「空白的书与笔」——它与写过字的是同一种物品，区别在数据组件上。
 
 ### `ItemCost`
 
@@ -80,8 +80,8 @@ public record EmcCost(long amount) implements ICost
 | 行为 | 说明 |
 |---|---|
 | 创造模式 | 同 `ItemCost`，一律通过 |
-| 钱包不可用 | `canAfford` / `consume` 返回 `false`；`describe()` 用 `mcphone.cost.emc_unavailable` 把"要多少"与"为什么用不了"一起说 |
-| `consume` | **不抢先调用 `canAfford`**：把"判"和"扣"拆开正是竞态的来源，由钱包一次做完 |
+| 钱包不可用 | `canAfford` / `consume` 返回 `false`；`describe()` 用 `mcphone.cost.emc_unavailable` 把「要多少」与「为什么用不了」一起说 |
+| `consume` | **不抢先调用 `canAfford`**：把「判」和「扣」拆开正是竞态的来源，由钱包一次做完 |
 
 `amount` 用 `long` 而非 `BigInteger`：这是**价格**，由定价者手写；余额的表示方式留给钱包实现自己决定。
 
@@ -102,7 +102,7 @@ public interface IAppPriceProvider {
 | 扫描时机 | **第一次有人查价格时扫描一次** |
 | 未被报价的 App | 即为免费，**不需要**显式声明 `ICost.FREE` |
 | 同一 App id 被多方报价 | **先注册者生效**，后来者被忽略并告警 |
-| 返回空表 | 代表"我不给任何 App 报价"，不是错误 |
+| 返回空表 | 代表「我不给任何 App 报价」，不是错误 |
 
 扫描发生在注册表就绪之后，因此可以按注册名查询别的模组的物品；查不到就不要登记这一条。
 
@@ -124,7 +124,7 @@ public interface IAppPriceProvider {
 | `boolean withdraw(Player player, long amount)` | 真扣，**只在服务端调用**；不够则原样不动 |
 | `Component describeBalance(Player player)` | 当前余额，返回 `Component` 而非数字，排版由实现方决定 |
 
-> 接口**刻意不提供"读余额"的数值方法**：ProjectE 的 EMC 早已超出 `long`（用 `BigInteger`），接口写死 `long` 就得在"判断够不够"之前截断。比较与扣减都在实现内部完成。
+> 接口**刻意不提供「读余额」的数值方法**：ProjectE 的 EMC 早已超出 `long`（用 `BigInteger`），接口写死 `long` 就得在「判断够不够」之前截断。比较与扣减都在实现内部完成。
 
 ### `EmcWallets`
 
@@ -147,7 +147,7 @@ EmcWallets.set(new ProjectEWallet());
 | 传入 `null` | 返回 `false` 并告警 |
 | 无人接管 | `get()` 返回 `NONE`：`isAvailable()` 恒为 `false`，`canAfford` / `withdraw` 恒为 `false` |
 
-`NONE` 的 `canAfford` 返回 `false` 而非 `true`：返回 `true` 会变成"没接 EMC 反而白送"。
+`NONE` 的 `canAfford` 返回 `false` 而非 `true`：返回 `true` 会变成「没接 EMC 反而白送」。
 
 > 截至当前版本，尚无真实的 `IEmcWallet` 实现。`EmcCost` 因此永远付不起，按钮画灰并说明原因，既不崩溃也不白送。
 
