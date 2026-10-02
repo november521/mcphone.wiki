@@ -15,10 +15,16 @@
 | 附属 | 作者 | 做什么 | 许可 |
 |---|---|---|---|
 | [mcphone-deepseek](https://github.com/november521/mcphone-deepseek) | november521 | 手机里的 DeepSeek 对话 App，纯客户端 | MIT |
+| [mcphone-minesweeper](https://github.com/ytbetafish/mcphone-minesweeper) | ytbetafish | 手机里的 Windows XP 扫雷：初/中/高级与自定义棋盘、英雄榜、? 标记、原版音效，纯客户端 | MIT |
 
 `mcphone-deepseek` 是第一个基于 App SPI 的附属，用到 `IPhoneApp` + `IPhonePage` +
 `PhoneCanvas` + `PhoneStyle`，独立仓库、结构完整，可作为新附属的起手样板 ——
 [附属接口文档](Addon-API#有没有现成的例子)也指向它。
+
+`mcphone-minesweeper` 用到 `IPhoneApp` + `IAppPriceProvider`，在[应用商店](App-Store)
+里用 TNT 购买解锁，纯客户端。适配 Minecraft 1.21.1 / NeoForge 21.1.200+，硬前置
+mcphone 1.10.2+；下载见 [Releases](https://github.com/ytbetafish/mcphone-minesweeper/releases) 与
+[CurseForge](https://www.curseforge.com/minecraft/mc-mods/minesweeper-for-mcphone)。
 
 ## 收录规则
 
