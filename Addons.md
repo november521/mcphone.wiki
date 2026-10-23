@@ -24,7 +24,9 @@
 `mcphone-minesweeper` 用到 `IPhoneApp` + `IAppPriceProvider`，在[应用商店](App-Store)
 里用 TNT 购买解锁，纯客户端。适配 Minecraft 1.21.1 / NeoForge 21.1.200+，硬前置
 mcphone 1.10.2+；下载见 [Releases](https://github.com/ytbetafish/mcphone-minesweeper/releases) 与
-[CurseForge](https://www.curseforge.com/minecraft/mc-mods/minesweeper-for-mcphone)。
+[CurseForge](https://www.curseforge.com/minecraft/mc-mods/minesweeper-for-mcphone)；
+介绍见 [MC 百科](https://www.mcmod.cn/class/31662.html)（已通过审核）。
+Modrinth 已上传，仍在审核中，审核通过后补充链接（见[收录更新 #73](https://github.com/november521/mcphone/issues/73)）。
 
 ## 收录规则
 
